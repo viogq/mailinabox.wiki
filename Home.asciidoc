@@ -1,0 +1,16 @@
+/home/ubuntu/mailinabox/tools/readable_bash.py      213+27 240/489
+
+ def value(  self):
+  conffile = self[1]
+  options  =     []
+  eq       =                                  "="
+  if self[3] and "-s" in self[3].string: eq = " "
+
+  try:
+   for opt in  re.split("\s+", self[4].string):
+    v, k    = opt.split("=", 1)                                 #  err  need 2 not 1 args
+    v       =    re.sub(r"\n+", "", fixup_tokens(v))            # not sure why newlines are getting doubled
+    options.append(           "%s%s%s" % (k, eq, v))
+  except: pass
+
+  return "<div class='write-to'><div class='filename'>" + self[1].string + " <span>(change settings)</span></div><pre>" + "\n".join(cgi.escape(s) for s in options) + "</pre></div>\n"
